@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Kiem tra mat khau</title>
+</head>
+
+<body>
+
+<script>
+
+// ham kiem tra mat khau
+function kiemTra(pw){
+    if(pw.length < 8){
+        alert("Loi: it nhat 8 ky tu");
+        return false;
+    }
+
+    let coHoa=false;
+    let coThuong=false;
+    let coSo=false;
+    let coDacBiet=false;
+
+    for(let i=0;i<pw.length;i++){
+        let c=pw[i];
+
+        if(c>='A' && c<='Z') coHoa=true;
+        else if(c>='a' && c<='z') coThuong=true;
+        else if(c>='0' && c<='9') coSo=true;
+        else coDacBiet=true;
+    }
+
+    if(!coHoa){
+        alert("Loi: can chu hoa");
+        return false;
+    }
+    if(!coThuong){
+        alert("Loi: can chu thuong");
+        return false;
+    }
+    if(!coSo){
+        alert("Loi: can chu so");
+        return false;
+    }
+    if(!coDacBiet){
+        alert("Loi: can ky tu dac biet");
+        return false;
+    }
+
+    return true;
+}
+
+// ham danh gia do manh
+function doManh(pw){
+    if(pw.length == 8) return "Yeu";
+    else if(pw.length < 12) return "Trung binh";
+    else return "Manh";
+}
+
+// chuong trinh chinh
+while(true){
+    let mk = prompt("Nhap mat khau:");
+
+    if(kiemTra(mk)){
+        let muc = doManh(mk);
+        alert("Mat khau hop le! Do manh: " + muc);
+        break;
+    }
+}
+
+</script>
+
+</body>
+</html>
